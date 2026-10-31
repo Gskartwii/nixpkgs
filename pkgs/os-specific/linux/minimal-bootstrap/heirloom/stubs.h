@@ -1,4 +1,6 @@
 #include <getopt.h>
+#include <stdlib.h>
+
 extern int optopt;
 
 static int ftruncate(int fd, int offset) {

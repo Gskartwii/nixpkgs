@@ -7,18 +7,13 @@
 let
   pname = "nyacc";
   # NYACC is a tightly coupled dependency of mes. This version is known to work
-  # with mes 0.27.1.
+  # with mes 0.28.
   # https://git.savannah.gnu.org/cgit/mes.git/tree/INSTALL?h=v0.27.1#n31
-  #
-  # Note: mes has issues with NYACC 1.09.2 and up. The mes interpreter cannot
-  # parse block comments outside top level. This seems to be fixed in development
-  # versions of mes.
-  # https://gitlab.com/janneke/commencement.scm/-/blob/fdc718f050171f12da58524f60c4d52c03e83df3/gcc-bootstrap.scm#L621
-  version = "1.09.1";
+  version = "3.01.0";
 
   src = fetchurl {
     url = "mirror://savannah/nyacc/nyacc-${version}.tar.gz";
-    hash = "sha256-DsmuU34NlReBpQ3jx5KayXqFwdS16F5dUVQuN1ECJxc=";
+    hash = "sha256-NkA2kQFdtoevi0vw4Qqbm8zdT3d2+avthHF4CX5A2cI=";
   };
 in
 kaem.runCommand "${pname}-${version}"
