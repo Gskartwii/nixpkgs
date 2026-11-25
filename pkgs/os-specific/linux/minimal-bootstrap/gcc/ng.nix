@@ -1,6 +1,5 @@
 {
   lib,
-  libc,
   buildPlatform,
   hostPlatform,
   targetPlatform,
@@ -107,7 +106,7 @@ bash.runCommand "${pname}-${common.version}"
 
       export CFLAGS="-O1"
       export CXXFLAGS="-O1"
-      export LDFLAGS="-Wl,-rpath,${libmpc}/lib,-rpath,${libmpfr}/lib,-rpath,${libgmp}/lib,-rpath-link,${libc}/lib"
+      export LDFLAGS="-Wl,-rpath,${libmpc}/lib,-rpath,${libmpfr}/lib,-rpath,${libgmp}/lib"
 
       bash ../src/configure \
         --prefix=$out \

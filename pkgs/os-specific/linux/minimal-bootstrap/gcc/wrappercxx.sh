@@ -39,11 +39,11 @@ done
 # Don't keep build compiler by unnecessary RPATH for static-only case.
 libgccRpath=""
 if [ -e @libgcc@/libgcc_s.so.1 ]; then
-  libgccRpath="-Wl,-rpath,@libgcc@"
+  libgccRpath="-Wl,-rpath,@libgcc@,-rpath-link,@libgcc@"
 fi
 libstdcxxRpath=""
 if [ -e @libstdcxx@/libstdc++.so ]; then
-  libstdcxxRpath="-Wl,-rpath,@libstdcxx@"
+  libstdcxxRpath="-Wl,-rpath,@libstdcxx@,-rpath-link,@libstdcxx@"
 fi
 
 # Order of -B is very particular. musl detection in gnulib requires that
@@ -53,6 +53,7 @@ fi
 exec -a "@origname@" @gcc@ -Wl,-dynamic-linker=@dynlinker@ \
   $extraRpath \
   -Wl,-rpath,@libc@ \
+  -Wl,-rpath-link,@libc@ \
   $libgccRpath \
   $libstdcxxRpath \
   -I @libstdcxxarchinc@ \

@@ -71,7 +71,7 @@ bash-build.runCommand "${pname}-${gcc-unwrapped.version}"
         -e "s,@origname@,$(basename "$orig")," \
         -e "s,@origdir@,${gcc-unwrapped}/libexec/gcc," \
         -e "s,@dynlinker@,$dynamicLinker," \
-        -e 's,@libgcc@,${libgcc}/lib/gcc/${targetPlatform.config}/${libgcc.version},' \
+        -e 's,@libgcc@,${libgcc}/lib/gcc/${targetPlatform.config}/${libgcc.version},g' \
         -e 's,@libc@,${libc}/lib,' \
         -e 's,@gccinc@,${gcc-unwrapped}/lib/gcc/${targetPlatform.config}/${libgcc.version}/include,' \
         -e 's,@binutils@,${binutils}/bin,' \
@@ -85,9 +85,9 @@ bash-build.runCommand "${pname}-${gcc-unwrapped.version}"
         -e "s,@origname@,$(basename "$orig")," \
         -e "s,@origdir@,${gcc-unwrapped}/libexec/gcc," \
         -e "s,@dynlinker@,$dynamicLinker," \
-        -e 's,@libgcc@,${libgcc}/lib/gcc/${targetPlatform.config}/${libgcc.version},' \
+        -e 's,@libgcc@,${libgcc}/lib/gcc/${targetPlatform.config}/${libgcc.version},g' \
         -e 's,@libc@,${libc}/lib,' \
-        -e 's,@libstdcxx@,${libstdcxx}/lib,' \
+        -e 's,@libstdcxx@,${libstdcxx}/lib,g' \
         -e 's,@libstdcxxinc@,${libstdcxx}/include/c++/${libstdcxx.version},' \
         -e 's,@libstdcxxarchinc@,${libstdcxx}/include/c++/${libstdcxx.version}/${targetPlatform.config},' \
         -e 's,@gccinc@,${gcc-unwrapped}/lib/gcc/${targetPlatform.config}/${libgcc.version}/include,' \

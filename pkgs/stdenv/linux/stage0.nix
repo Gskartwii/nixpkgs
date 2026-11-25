@@ -36,9 +36,16 @@ if minbootSupported then
     );
     compilerPackage =
       if localSystem.libc == "glibc" then
-        minimal-bootstrap.gcc-glibc
+        minimal-bootstrap.gcc-glibc-native
       else if localSystem.libc == "musl" then
         minimal-bootstrap.gcc-latest
+      else
+        throw "Can't bootstrap on ${localSystem.config}";
+    binutilsPackage =
+      if localSystem.libc == "glibc" then
+        minimal-bootstrap.binutils-glibc-native
+      else if localSystem.libc == "musl" then
+        minimal-bootstrap.binutils-musl
       else
         throw "Can't bootstrap on ${localSystem.config}";
     libcPackage =
@@ -94,7 +101,7 @@ if minbootSupported then
             gnugrep
             libc
             ;
-          bintools = minimal-bootstrap.binutils-static;
+          bintools = binutilsPackage;
           runtimeShell = "${minimal-bootstrap.bash}/bin/bash";
         };
         coreutils = minimal-bootstrap.coreutils-static;
@@ -108,7 +115,7 @@ if minbootSupported then
       (localSystem.libc == "glibc" -> checkVersion toplevelPkgs.glibc glibc)
       && checkVersion toplevelPkgs.musl musl-static
       && checkVersion toplevelPkgs.bash bash-static
-      && checkVersion toplevelPkgs.binutils binutils-static
+      && checkVersion toplevelPkgs.binutils binutilsPackage
       && checkVersion toplevelPkgs.bzip2 bzip2-static
       && checkVersion toplevelPkgs.gcc compilerPackage
       && checkVersion toplevelPkgs.coreutils coreutils-static
@@ -125,7 +132,7 @@ if minbootSupported then
       && checkVersion toplevelPkgs.xz xz-static;
     initialPath = with minimal-bootstrap; [
       bash-static
-      binutils-static
+      binutilsPackage
       bzip2-static
       compilerPackage
       coreutils-static

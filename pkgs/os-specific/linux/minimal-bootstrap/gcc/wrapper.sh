@@ -38,7 +38,7 @@ done
 
 libgccRpath=""
 if [ -e @libgcc@/libgcc_s.so.1 ]; then
-  libgccRpath="-Wl,-rpath,@libgcc@"
+  libgccRpath="-Wl,-rpath,@libgcc@,-rpath-link,@libgcc@"
 fi
 
 # Order of -B is very particular. musl detection in gnulib requires that
@@ -47,6 +47,7 @@ exec -a "@origname@" @gcc@ -Wl,-dynamic-linker=@dynlinker@ \
   $extraRpath \
   $libgccRpath \
   -Wl,-rpath,@libc@ \
+  -Wl,-rpath-link,@libc@ \
   -B@libc@/.. \
   -B@libgcc@ \
   -B@libc@ \
